@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>intro</key>
+	<array>
+		<string>Thonk provides the sonic treasure-chest composers </string>
+		<string>can turn to to harvest fresh, unanticipated, highly </string>
+		<string>narrative material.</string>
+		<string>Without having to think at all.</string>
+		<string>Choose your Score -&gt; </string>
+		<string>_+ Press Thonk</string>
+	</array>
+	<key>labels</key>
+	<array>
+		<string>Thonk Flowing</string>
+		<string>Thonk Hectic</string>
+		<string>Pentathon</string>
+		<string>Shepard</string>
+		<string>Dis</string>
+		<string>Oct. stretch to 1</string>
+		<string>Oct. stretch to 5</string>
+		<string>Plain str. to 1</string>
+		<string>Plain Str. to 5</string>
+		<string>Flash</string>
+		<string>Slack</string>
+		<string>ztochazt!k</string>
+	</array>
+	<key>lines</key>
+	<array>
+		<array>
+			<string>'Classic Flowing', from the original Thonk, provides slowly evolving narrative</string>
+			<string> mini-compositions. Try 10 seconds of hi-density fast paced input.</string>
+		</array>
+		<array>
+			<string>'Classic Hectic', from the original Thonk, moves around fast. You can clip </string>
+			<string>short events from the output for FX samples. Give it hot leveled audio.</string>
+		</array>
+		<array>
+			<string>'Pentathon' gives a two voice, brownian walk, pentatonic counterpoint. </string>
+			<string>Feed it one note or a very short melody for solid tonal results.</string>
+		</array>
+		<array>
+			<string>Roger 'Shepard' invented circular pitch. This stream keeps going down</string>
+			<string>in micro and macro pitch and in speed.</string>
+		</array>
+		<array>
+			<string>'Dis' gives dark textures while moving all granular parameters around.</string>
+			<string>Feed it not too fast paced audio to make its output even larger.</string>
+		</array>
+		<array>
+			<string>This 'octaves stretch' fits the input to 1 minute, while octaves</string>
+			<string>fade in and out. Direction and tonality of the input are preserved</string>
+		</array>
+		<array>
+			<string>This 'octaves stretch' fits the input to 5 minutes, while octaves</string>
+			<string>fade in and out. Direction and tonality of the input are preserved</string>
+		</array>
+		<array>
+			<string>Plain stretch to 1 minute only widens the image and fits input to 1 minute.</string>
+			<string>Output is a thick texture where no pitch shifting is applied.</string>
+		</array>
+		<array>
+			<string>Plain stretch to 5  minutes only widens the image and fits input to 5 minutes.</string>
+			<string>Output is a thick texture where no pitch shifting is applied.</string>
+		</array>
+		<array>
+			<string>Derived from Classic Hectic, Flash realy sprints through your input.</string>
+			<string>And it likes its breakfast hot and dense.</string>
+		</array>
+		<array>
+			<string>Slack is not the hand of God. Slack,</string>
+			<string>is the way the wind swirls, and the dust settles, eons after God has passed by.</string>
+		</array>
+		<array>
+			<string>Yeah, right... You Thonk.</string>
+			<string>I'm puzzled</string>
+		</array>
+	</array>
+	<key>names</key>
+	<array>
+		<string>Classic Flowing</string>
+		<string>Classic Hectic</string>
+		<string>Pentathon</string>
+		<string>Shepard</string>
+		<string>Dis</string>
+		<string>Octaves Stretch to 1 minute</string>
+		<string>Octaves Stretch to 5 minutes</string>
+		<string>Plain stretch to 1 minute</string>
+		<string>Plain stretch to 5 minutes</string>
+		<string>Flash</string>
+		<string>Slack</string>
+		<string>ztochazt!k = akadem!k wank</string>
+	</array>
+</dict>
+</plist>

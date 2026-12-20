@@ -1,0 +1,9 @@
+.work/
+*.app/
+__pycache__/
+*.zip
+recovery/original/
+recovery/res/
+recovery/tmp.iconset/
+recovery/data
+recovery/ppc
