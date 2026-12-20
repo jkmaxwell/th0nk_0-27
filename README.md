@@ -1,5 +1,9 @@
 # thOnk_0+2 for macOS
 
+An independent reconstruction of the granular audio processor by Arjen van der Schoot / Audio Ease, with the original interface by =cw4t7abs. See [Copyright and reuse](NOTICE.md) for attribution and licensing status.
+
+## Using thOnk
+
 1. Click **Load a sound file**, choose **File → Load** (⌘O), or click either Thonk button before loading a source. **Play** auditions the source.
 2. Choose a score and click **Thonk** (Return). The original console displays render progress. **Stop** or Escape finishes early and keeps the rendered portion.
 3. **Play** or Space plays and pauses the result. Click the In file or Out file name to switch between the two. Each remembers its position. Drag in the time field to seek, use the arrow keys to move ten seconds, or press Escape to rewind.
