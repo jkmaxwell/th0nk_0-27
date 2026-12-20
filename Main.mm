@@ -40,10 +40,10 @@ static NSString *clockText(double t){
  int ms=round(t*1000);
  return [NSString stringWithFormat:@"%d:%02d.%03d",ms/60000,(ms/1000)%60,ms%1000];
 }
-enum Action { ThonkButton=1,Play,Save,Stop,OriginalThonk=1004,AboutButton=1002,Quit=1000 };
+enum Action { ThonkButton=1,Play,Save,Stop,Load,AboutButton=1002,Quit=1000 };
 struct Button {int key,x,y,width=59,height=21;};
 static const Button buttons[][6]={
- {{Quit,19,219},{Play,94,219},{AboutButton,169,219},{OriginalThonk,323,219},
+ {{Quit,19,219},{Play,94,219},{AboutButton,169,219},{Load,323,219},
   {Save,324,95},{ThonkButton,324,123}},
  {{Stop,232,169}},{{0}}
 };
@@ -75,6 +75,33 @@ static const uint8_t glyph[][11]={
 // Copy the frame from the original Quit picture, excluding the interior
 // and the outside corners. Coordinates are in the 59 x 21 source grid.
 static void keySurface(Button b,BOOL down){
+ if(b.key==Load){
+  // The original Thonk lettering is baked into both button pictures.
+  // Replace only ink pixels, following the diagonal texture behind them.
+  static NSImage *faces[2];
+  if(!faces[down]){
+   NSString *name=[NSString stringWithFormat:@"PICT%d",1004+down];
+   NSString *path=[NSBundle.mainBundle pathForResource:name ofType:@"png"];
+   NSBitmapImageRep *src=[[NSBitmapImageRep alloc]initWithData:[NSData dataWithContentsOfFile:path]];
+   NSBitmapImageRep *face=[src copy];
+   auto ink=[&](int x,int y){
+    return [[src colorAtX:x y:y]colorUsingColorSpace:NSColorSpace.deviceRGBColorSpace].greenComponent<0.1;
+   };
+   for(int y=5;y<=13;y++)for(int x=10;x<=46;x++){
+    int u=x+down,v=y+down;
+    if(!ink(u,v))continue;
+    int d=1;
+    while(ink(u+d,v+d)&&ink(u-d,v-d))++d;
+    if(ink(u+d,v+d))d=-d;
+    [face setColor:[src colorAtX:u+d y:v+d] atX:u y:v];
+   }
+   faces[down]=[[NSImage alloc]initWithSize:src.size];
+   [faces[down] addRepresentation:face];
+  }
+  [faces[down] drawInRect:rect(b) fromRect:NSZeroRect operation:NSCompositingOperationCopy
+      fraction:1 respectFlipped:YES hints:nil];
+  return;
+ }
  if(b.key==Stop){
   // Console PICT 129 already includes the word Quit. Reuse the console
   // control and its blank inter-letter column for the flat text area.
@@ -105,13 +132,13 @@ static void keySurface(Button b,BOOL down){
  [NSGraphicsContext restoreGraphicsState];
 }
 static void drawKey(Button b,BOOL down,BOOL playing){
- if(b.key==Quit||b.key==AboutButton||b.key==OriginalThonk){
+ if(b.key==Quit||b.key==AboutButton){
   if(down)picture(b.key+1,b.x,b.y);
   return;
  }
  if(b.key==ThonkButton){picture(1004+down,b.x,b.y);return;}
  keySurface(b,down);
- const char *word=b.key==Save?"Save":b.key==Stop?"Stop":playing?"Pause":"Play";
+ const char *word=b.key==Load?"Load":b.key==Save?"Save":b.key==Stop?"Stop":playing?"Pause":"Play";
  // Play uses a two-pixel l. Keep two clear columns on each side
  // and one between a and y, as in the original About lettering.
  const bool playLabel=b.key==Play&&!playing;
@@ -271,7 +298,8 @@ static void drawKey(Button b,BOOL down,BOOL playing){
   pressed=0;[self setNeedsDisplay:YES];if(!NSPointInRect([self local:e],rect(b)))return;
   switch(b.key){
    case AboutButton:[self about:nil];break;
-   case OriginalThonk:case ThonkButton:if(source)[self begin];else [self load:nil];break;
+   case Load:[self load:nil];break;
+   case ThonkButton:if(source)[self begin];else [self load:nil];break;
    case Play:[self toggle];break;
    case Stop:progress.stop=true;break;
    case Save:[self save:nil];break;
@@ -438,7 +466,7 @@ static void drawKey(Button b,BOOL down,BOOL playing){
   if(self->running||self->player.isPlaying)[self setNeedsDisplay:YES];
  }];
 #ifdef INTEGRATION
- if([self enabled:Play]||[self enabled:Save]||![self enabled:ThonkButton]||![self enabled:OriginalThonk])abort();
+ if([self enabled:Play]||[self enabled:Save]||![self enabled:ThonkButton]||![self enabled:Load])abort();
  [self about:nil];if(page!=About)abort();[self show:Main];
  if(![self loadURL:[NSURL fileURLWithPath:@(getenv("TH_INPUT"))]]||!player||result)abort();
  selected=7;[self begin];
@@ -472,6 +500,10 @@ static void drawKey(Button b,BOOL down,BOOL playing){
   }else{
    if(self->player.duration>=1200||self->player.duration<1||self->saved)abort();
    NSLog(@"Repeat render and early Stop passed, result %.2f seconds",self->player.duration);
+   NSURL *second=[NSURL fileURLWithPath:@(getenv("TH_OUTPUT"))];
+   if(![self enabled:Load]||![self loadURL:second]||self->result||self->listeningToResult||
+      !self->player||fabs(self->player.duration-60)>.01||[self enabled:Save])abort();
+   NSLog(@"Reload after rendering passed");
    [t invalidate];[NSApp terminate:nil];
   }
  }];
